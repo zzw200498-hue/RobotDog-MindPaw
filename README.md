@@ -14,9 +14,9 @@
    - `5V` 主供电走线加宽至 `25 mil`，`S1 / S3` 舵机 `5V` 改为各自独立接干线，并新增模块定位丝印框。
 2. **内置高倍率锂电充放电供电系统**
    - 由外接电源改造为内置 **`25C 802035` `550mAh` 高倍率航模锂电池** + **`MH-CD42 标准版 (5V/2A)`** 充放电一体模块 + 独立绿板 `Type-C` 充电口，支持单击开机、双击断电关机。
-3. **固件关键缺陷修复与功能增强**
+3. **固件适配、缺陷修复与功能增强**
    - 修复 `firmware/src/hlkv20.cpp` 中 `SoftwareSerial` 构造参数顺序写反导致的语音完全无响应问题（`-1, rxPin` → **`rxPin, -1`**）；
-   - 修复 `firmware/src/main.cpp` 舵机引脚映射与载板 `S1~S4` 实装方向对齐（`engine1=16, engine2=13, engine3=14, engine4=12, SERVO_INVERT=false`）；
+   - 适配自制载板 PCB v2 舵机丝印顺位：自画 PCB v2 时 `S1~S4` 排号与原版左右顺位不同（属自画板差异，非原版固件 Bug），故在 `firmware/src/main.cpp` 中调整映射以对齐实装腿位（`engine1=16, engine2=13, engine3=14, engine4=12, SERVO_INVERT=false`）；
    - 新增上电自动回中、网页 **`/center`** 接口与串口 **`center` / `90`** 舵机 `90°` 归中指令，默认关闭调试刷屏输出；
    - 将 `ArduCAM` 依赖内置到 `firmware/lib/ArduCAM/`，解决离线 / Git 直连超时编译问题。
 4. **全新参数化 3D 打印外壳（`box11` + `top_v10`）**
@@ -24,11 +24,12 @@
    - 顶壳适配 **`φ40 mm`** 顶部 19 孔出音腔、正面三面开口齐平 OLED 视窗、全平底边无卡扣合盖；
    - 定稿 `top_v10` 精修尾壁三窗并**内置绿板 `Type-C` 顶贴台阶与后抵挡墙**，彻底免垫高。
 5. **完整复刻文档、BOM 与实装排坑记录**
-   - 新增 4 张实装照片、高清原理图与 PCB 预览图、完整 BOM 采购避坑表、供电焊接安全规范，以及 **`SU-03T` 智能公元 21 条指令 HEX 表 + `B6/B7` 烧录与 `_update.bin` 避坑指南**。
+   - 新增 4 张实装照片、高清原理图与 PCB 预览图、完整 BOM 采购避坑表与供电焊接安全规范；
+   - 基于原版智能公元 21 条命令词表，补充 `0D 0A` HEX 填写格式、`PB6/PB7` 串口配置、`再见` 冲突排查、`B6/B7` 烧录接线与 `_update.bin` 避坑指南（本仓库不上传个人语音 `.bin` 固件）。
 
 ### 沿用自原版未改动部分
 
-- 动作序列（`front()` / `back()` / `left()` / `right()` / `sitdown()` / `lie()` 等）、OLED 表情动画、PAD 情感引擎、豆包 AI 对话接入逻辑以及 `firmware/data/` Web 控制前端页面均沿用自 [`ace-trump-tech/MindPaw`](https://github.com/ace-trump-tech/MindPaw)。
+- 动作序列（`front()` / `back()` / `left()` / `right()` / `sitdown()` / `lie()` 等）、OLED 表情动画、PAD 情感引擎、豆包 AI 对话接入逻辑、`firmware/data/` Web 控制前端页面以及智能公元 21 条离线语音命令词与 `CMD1~CMD21` 协议定义均沿用自 [`ace-trump-tech/MindPaw`](https://github.com/ace-trump-tech/MindPaw)。
 
 ---
 
@@ -88,7 +89,7 @@ RobotDog-MindPaw/
 │   ├── images/                                # 4 张实物装配图 + top_v10 渲染图
 │   ├── wiring_and_power.md                    # 载板引脚映射、供电焊接、安全规范与排障总表
 │   └── su03t_guide.md                         # 智能公元配置、21 条指令表与 B6/B7 烧录教程
-├── firmware/                                  # ESP8266 PlatformIO 工程（含已修复舵机与语音驱动）
+├── firmware/                                  # ESP8266 PlatformIO 工程（含载板舵机映射适配与语音串口修复）
 │   ├── platformio.ini
 │   ├── data/                                  # Web 控制页面（LittleFS）
 │   ├── lib/ArduCAM/                           # 本地依赖库

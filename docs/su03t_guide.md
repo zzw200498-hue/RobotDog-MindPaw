@@ -1,6 +1,9 @@
 # SU-03T 离线语音模块配置与串口烧录完整教程
 
-本指南对应 **智能公元语音平台（[smartpi.cn](https://www.smartpi.cn/)）** 定制 **MindPaw 21 条离线语音命令**，以及通过普通 USB-TTL（CH340 / CP2102）使用 **`B6 / B7 (UART1)`** 串口烧录的全过程。
+> **来源说明**：下方 21 条离线语音命令词与 `CMD1~CMD21` 协议定义沿用自原开源项目 [`ace-trump-tech/MindPaw`](https://github.com/ace-trump-tech/MindPaw)；本文档补充了实际配置时的 `0D 0A` HEX 格式、`PB6 / PB7 (UART1)` 脚位设置、`再见` 退出词冲突处理、`B6 / B7` USB-TTL 烧录接线以及 `_update.bin` 固件选型避坑记录。  
+> **固件说明**：本仓库**不包含个人语音 `.bin` 固件**，请按本教程在智能公元平台自行生成并下载专属 SDK 后烧录。
+
+本指南对应 **智能公元语音平台（[smartpi.cn](https://www.smartpi.cn/)）** 配置 **MindPaw 21 条离线语音命令**，以及通过普通 USB-TTL（CH340 / CP2102）使用 **`B6 / B7 (UART1)`** 串口烧录的全过程。
 
 ---
 

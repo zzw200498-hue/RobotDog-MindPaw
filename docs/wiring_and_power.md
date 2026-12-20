@@ -8,7 +8,7 @@
 
 ### 1.1 舵机引脚映射（已与 `firmware/src/main.cpp` 实机对齐）
 
-载板 `S1~S4` 按「前/后」顺序编号，而原版 MindPaw 动作库按「右/左」顺序编号（`servo1=FR, servo2=RR, servo3=FL, servo4=RL`）。本仓库固件已完成修正对齐，装机后前进/后退/坐下/抬手方向全部正确：
+载板 `S1~S4` 按「前/后」顺序编号，而原版 MindPaw 动作库按「右/左」顺序编号（`servo1=FR, servo2=RR, servo3=FL, servo4=RL`）。因自画 PCB v2 时 `S1~S4` 顺位与原版不同，本仓库固件在软件侧做了引脚映射适配（属自画板差异，非原版固件 Bug），装机后前进/后退/坐下/抬手方向全部对齐：
 
 | 载板丝印 | 腿部位置 | ESP8266 引脚 | `main.cpp` 变量 | 备注 |
 | :---: | :---: | :---: | :---: | :--- |
@@ -98,6 +98,6 @@ motionEmotion.attach(servo3, servo1, servo4, servo2, SERVO_INVERT);
 | 语音模块能对话回复，但机器狗舵机与表情完全无反应 | ① 原版 `hlkv20.cpp` 把 `SoftwareSerial(rx, tx)` 参数写反<br>② 智能公元串口输出 HEX 漏写换行符 `0D 0A` | ① 使用本仓库已修复的 `SoftwareSerial(rxPin, -1, false)`<br>② 确认 21 条指令 HEX 末尾全部带 `0D 0A` |
 | `ESP8266` 上传固件时报 `Failed to connect / Timed out` | `SU-03T` 未拔下，`B7` 拉住了 `D3 (GPIO0)` | 拔下 `SU-03T` 并断开 `J1` 后重新上传 |
 | `MH-CD42` 充电时只有 `25%` 常亮不闪且板子发烫 | 电池 `BAT/GND` 焊点虚焊或锡珠微短 | 立即断电检查并重新加焊 `BAT/GND`，恢复慢闪（如 3 亮 1 闪）即为正常 |
-| 坐下 / 前进 / 抬手动作腿部错位或前后相反 | 载板 `S1~S4` 按前后排号，原版代码按左右排号 | 保持 `engine1=16, engine2=13, engine3=14, engine4=12, SERVO_INVERT=false` |
+| 坐下 / 前进 / 抬手动作腿部错位或前后相反 | 自画 PCB v2 的 `S1~S4` 编号与原版左右顺位不同（自画板适配差异） | 保持 `engine1=16, engine2=13, engine3=14, engine4=12, SERVO_INVERT=false` |
 | 从 `J2-5 / J2-6` 接 CH340 无法给 `SU-03T` 烧录 | `B0/B1` 为 `UART0`，仅支持官方升级狗 | 拔下模块，改接 `VCC` 排 **`B6 / B7` (`UART1`)** 烧录 |
 | 上电没听见开机播报以为烧坏了 | 智能公元未设置开机提示音时默认静默 | 直接喊设定的唤醒词测试是否回应 |
