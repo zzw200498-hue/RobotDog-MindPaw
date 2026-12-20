@@ -1,9 +1,34 @@
 # 机器狗-基于MindPaw (`RobotDog-MindPaw`)
 
-基于开源桌面四足机器狗项目 [MindPaw](https://github.com/ace-trump-tech/MindPaw) 二次开发与整机重构的 **紧凑型四足桌面机器狗**。  
-本仓库完整开源了从 **自制载板 PCB v2、内置锂电充放电系统、参数化 3D 打印外壳（`box11` + `top_v10`）、SU-03T 离线语音配置与烧录教程、修复版 ESP8266 固件** 到 **完整物料清单（BOM）与实装踩坑指南** 的全部工程资料。
+## 开源来源声明与改动说明
 
-> **致谢**：软件基础框架与动作/表情/Web 控制体系源自开源项目 [`ace-trump-tech/MindPaw`](https://github.com/ace-trump-tech/MindPaw)，本仓库在此基础上完成了紧凑双层载板设计、离线语音驱动修复、舵机映射校准、内置 `5V/2A` 锂电供电方案以及全套参数化外壳建模与实装验证。
+> **本项目基于开源项目 [`ace-trump-tech/MindPaw`](https://github.com/ace-trump-tech/MindPaw) 二次开发与整机重构**（原始 Fork 仓库见 [`zzw200498-hue/MindPaw`](https://github.com/zzw200498-hue/MindPaw)）。  
+> 软件核心架构沿用原作者方案，本仓库在此基础上完成了硬件重画、内置锂电供电改造、固件缺陷修复、全新参数化 3D 打印外壳以及完整复刻文档。
+
+### 相比原版 MindPaw 的主要改动
+
+1. **紧凑双层载板 PCB v2 重设计（`50.7 × 81.0 mm`）**
+   - 相比原版 `78 × 100 mm` 板面积缩小 **48%**；移除摄像头 `U6 (OV2640)` 及 SPI 串联电阻 `R4/R5/R6`，专注于语音交互版本；
+   - 按实测模块校准排距（加宽版 `NodeMCU V3` 排距 **`27.94 mm`**，`SU-03T` 排距 **`13.00 mm`**）；
+   - `J1` 电源输入改为带锁扣的 `XH2.54-2P`，`J2` 改为 `2.0 mm 6P`；
+   - `5V` 主供电走线加宽至 `25 mil`，`S1 / S3` 舵机 `5V` 改为各自独立接干线，并新增模块定位丝印框。
+2. **内置高倍率锂电充放电供电系统**
+   - 由外接电源改造为内置 **`25C 802035` `550mAh` 高倍率航模锂电池** + **`MH-CD42 标准版 (5V/2A)`** 充放电一体模块 + 独立绿板 `Type-C` 充电口，支持单击开机、双击断电关机。
+3. **固件关键缺陷修复与功能增强**
+   - 修复 `firmware/src/hlkv20.cpp` 中 `SoftwareSerial` 构造参数顺序写反导致的语音完全无响应问题（`-1, rxPin` → **`rxPin, -1`**）；
+   - 修复 `firmware/src/main.cpp` 舵机引脚映射与载板 `S1~S4` 实装方向对齐（`engine1=16, engine2=13, engine3=14, engine4=12, SERVO_INVERT=false`）；
+   - 新增上电自动回中、网页 **`/center`** 接口与串口 **`center` / `90`** 舵机 `90°` 归中指令，默认关闭调试刷屏输出；
+   - 将 `ArduCAM` 依赖内置到 `firmware/lib/ArduCAM/`，解决离线 / Git 直连超时编译问题。
+4. **全新参数化 3D 打印外壳（`box11` + `top_v10`）**
+   - 因 PCB 尺寸重设计，使用 Python (`trimesh`) 全新建模整机外壳（`56.10 × 99.20 × 55.00 mm`）；
+   - 顶壳适配 **`φ40 mm`** 顶部 19 孔出音腔、正面三面开口齐平 OLED 视窗、全平底边无卡扣合盖；
+   - 定稿 `top_v10` 精修尾壁三窗并**内置绿板 `Type-C` 顶贴台阶与后抵挡墙**，彻底免垫高。
+5. **完整复刻文档、BOM 与实装排坑记录**
+   - 新增 4 张实装照片、高清原理图与 PCB 预览图、完整 BOM 采购避坑表、供电焊接安全规范，以及 **`SU-03T` 智能公元 21 条指令 HEX 表 + `B6/B7` 烧录与 `_update.bin` 避坑指南**。
+
+### 沿用自原版未改动部分
+
+- 动作序列（`front()` / `back()` / `left()` / `right()` / `sitdown()` / `lie()` 等）、OLED 表情动画、PAD 情感引擎、豆包 AI 对话接入逻辑以及 `firmware/data/` Web 控制前端页面均沿用自 [`ace-trump-tech/MindPaw`](https://github.com/ace-trump-tech/MindPaw)。
 
 ---
 
@@ -112,3 +137,13 @@ RobotDog-MindPaw/
 - [SU-03T 离线语音配置表与串口烧录避坑教程（docs/su03t_guide.md）](docs/su03t_guide.md)
 - [载板 PCB v2 说明（hardware/pcb/README.md）](hardware/pcb/README.md)
 - [3D 打印外壳说明与参数化脚本（hardware/3d_shell/README.md）](hardware/3d_shell/README.md)
+
+---
+
+## 开源协议（License）
+
+本项目沿用上游 [`ace-trump-tech/MindPaw`](https://github.com/ace-trump-tech/MindPaw) 的多协议授权方式，完整说明见 [LICENSE](LICENSE)：
+
+- **软件与固件（`firmware/`）**：MIT License
+- **硬件设计（`hardware/pcb/`、`hardware/3d_shell/`）**：CC BY-NC 4.0（署名—非商业性使用）
+- **文档与图片（`README.md`、`BOM.md`、`docs/`）**：CC BY 4.0（署名）

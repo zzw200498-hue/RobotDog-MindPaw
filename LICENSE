@@ -1,0 +1,54 @@
+# 开源协议与来源声明 (License & Attribution)
+
+本项目（**机器狗-基于MindPaw / `RobotDog-MindPaw`**）衍生并二次开发自开源项目：
+
+- **上游原始仓库**：https://github.com/ace-trump-tech/MindPaw
+- **原始 Fork 仓库**：https://github.com/zzw200498-hue/MindPaw
+
+本项目沿用上游项目的分项开源协议：
+
+- **软件与固件源码（`firmware/`）**：MIT License
+- **硬件设计文件（`hardware/pcb/`、`hardware/3d_shell/`）**：Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
+- **文档与说明资料（`README.md`、`BOM.md`、`docs/`）**：Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+---
+
+## MIT License (applies to `firmware/`)
+
+Copyright (c) ace-trump-tech (MindPaw upstream authors)
+Copyright (c) 2026 zzw200498-hue (modifications & additions in RobotDog-MindPaw)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+## Creative Commons Licenses (Hardware & Documentation)
+
+- **Hardware (`hardware/pcb/`, `hardware/3d_shell/`) — CC BY-NC 4.0**:
+  You are free to share and adapt the hardware designs for non-commercial
+  purposes, provided you give appropriate credit to `ace-trump-tech/MindPaw`
+  and `zzw200498-hue/RobotDog-MindPaw`, provide a link to the license, and
+  indicate if changes were made.
+  Full text: https://creativecommons.org/licenses/by-nc/4.0/
+
+- **Documentation (`README.md`, `BOM.md`, `docs/`) — CC BY 4.0**:
+  You are free to share and adapt the documentation for any purpose, provided
+  you give appropriate credit, provide a link to the license, and indicate if
+  changes were made.
+  Full text: https://creativecommons.org/licenses/by/4.0/
