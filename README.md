@@ -31,6 +31,17 @@
 
 ---
 
+## 原理图与 PCB v2 预览
+
+<table>
+  <tr>
+    <td align="center"><img src="hardware/pcb/schematic_v2.png" width="420" alt="载板原理图 v2"><br><b>原理图（<code>schematic_v2.png</code>）</b></td>
+    <td align="center"><img src="hardware/pcb/pcb_layout_v2.png" width="420" alt="载板 PCB v2 布局"><br><b>双层 PCB 布局与走线（<code>pcb_layout_v2.png</code>）</b></td>
+  </tr>
+</table>
+
+---
+
 ## 硬件特性一览
 
 - **整机尺寸**：`56.10 × 99.20 × 55.00 mm`（底壳高 `23.40 mm` + 顶壳高 `31.60 mm`）
@@ -60,6 +71,8 @@ RobotDog-MindPaw/
 └── hardware/
     ├── pcb/
     │   ├── MindPaw_v2_EasyEDA_Pro.epro2       # 立创 EDA 专业版工程源文件
+    │   ├── schematic_v2.png                   # 载板原理图预览（1920×1360）
+    │   ├── pcb_layout_v2.png                  # 载板 PCB 布局与走线预览（1920×1360）
     │   └── README.md                          # 打板与焊接注意事项
     └── 3d_shell/
         ├── README.md                          # 外壳参数、打印参数与组装指南

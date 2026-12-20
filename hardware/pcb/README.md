@@ -1,8 +1,18 @@
 # 载板 PCB v2（立创 EDA 专业版）
 
-## 工程文件
+## 工程文件与图纸预览
 
 - [`MindPaw_v2_EasyEDA_Pro.epro2`](MindPaw_v2_EasyEDA_Pro.epro2)：立创 EDA 专业版完整工程（含原理图与 PCB，DRC 0 违规）
+- [`schematic_v2.png`](schematic_v2.png)：载板原理图（1920×1360）
+- [`pcb_layout_v2.png`](pcb_layout_v2.png)：载板双层 PCB 布局与走线图（1920×1360）
+
+### 原理图预览
+
+![载板原理图 v2](schematic_v2.png)
+
+### PCB 布局与走线预览
+
+![载板 PCB v2 布局走线](pcb_layout_v2.png)
 
 ## 核心规格
 
