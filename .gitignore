@@ -1,0 +1,16 @@
+# PlatformIO & IDE
+.pio/
+.vscode/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Backup & temporary files
+*.bak*
+*.broken*
+*.tmp
+.DS_Store
+Thumbs.db
